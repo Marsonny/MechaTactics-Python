@@ -20,6 +20,8 @@ class Mech:
         self.current_hp = torso.hp
         self.current_energy = core.max_energy
 
+        self.stance = "NORMAL"
+        
     def equip_weapon(self, weapon):
         self.weapons.append(weapon)
 
@@ -51,7 +53,8 @@ class Mech:
         # Don't exceed max energy
         if self.current_energy > self.core.max_energy:
             self.current_energy = self.core.max_energy
-            
+        self.stance = "NORMAL"
+          
     # Add inside Mech class in src/entities/mech.py
     def take_damage(self, amount):
         damage = max(0, amount - self.torso.defense) # Simple defense subtraction

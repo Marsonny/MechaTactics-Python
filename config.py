@@ -3,6 +3,7 @@
 # Screen Settings
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
+UI_HEIGHT = 100 # Increased slightly to fit more info
 FPS = 60
 
 # Grid Settings

@@ -1,22 +1,21 @@
-# src/entities/parts.py
-
 class MechPart:
-    """Base class for all mech parts."""
-    def __init__(self, name: str, weight: int):
+    def __init__(self, name, weight):
         self.name = name
         self.weight = weight
 
 class Head(MechPart):
     def __init__(self, name, weight, accuracy_mod):
-        """accuracy_mod: 1.0 is normal, 1.2 is 20% better, etc."""
         super().__init__(name, weight)
         self.accuracy_mod = accuracy_mod
 
 class Torso(MechPart):
-    def __init__(self, name, weight, hp, defense):
+    def __init__(self, name, weight, hp, armor_reduction, armor_chance):
         super().__init__(name, weight)
         self.hp = hp
-        self.defense = defense
+        # armor_reduction: 0.2 means 20% damage reduction
+        self.armor_reduction = armor_reduction 
+        # armor_chance: 0.8 means 80% chance to trigger that reduction
+        self.armor_chance = armor_chance 
 
 class Arm(MechPart):
     def __init__(self, name, weight, weapon_slots=1):
@@ -24,11 +23,11 @@ class Arm(MechPart):
         self.weapon_slots = weapon_slots
 
 class Legs(MechPart):
-    def __init__(self, name, weight, move_range, max_load, dodge):
+    def __init__(self, name, weight, move_range, max_load, dodge_chance):
         super().__init__(name, weight)
-        self.move_range = move_range  # Base squares it can move
-        self.max_load = max_load      # Max weight it can carry
-        self.dodge = dodge            # Dodge chance
+        self.move_range = move_range
+        self.max_load = max_load
+        self.dodge_chance = dodge_chance # e.g. 0.5 for 50%
 
 class Core(MechPart):
     def __init__(self, name, weight, max_energy, regen):
